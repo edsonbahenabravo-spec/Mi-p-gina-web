@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferrari: Pasión, Productos y Psicología del Color</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Definición de la fuente Inter y personalización de Tailwind */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Configuración de Tailwind para usar la fuente Inter */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ferrari-red': '#FF2800', /* Rosso Corsa */
+                        'ferrari-yellow': '#FEDE00', /* Giallo Modena */
+                        'ferrari-gold': '#AA845E',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'ferrari': '0 10px 30px -5px rgba(255, 40, 0, 0.5)',
+                        'ferrari-dark': '0 10px 30px -5px rgba(0, 0, 0, 0.3)',
+                    }
+                }
+            }
+        }
+
+        /* Estilos base de la presentación */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Oculta el scroll principal */
+        }
+
+        /* Contenedor principal de la diapositiva */
+        .slide-container {
+            display: flex;
+            width: 500%; /* 5 diapositivas */
+            height: 100vh;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Curva de transición elegante */
+        }
+
+        /* Estilo de cada diapositiva */
+        .slide {
+            width: 20%; /* 100% / 5 diapositivas */
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            text-align: center;
+        }
+
+        /* Estilo para el botón de navegación */
+        .nav-button {
+            background-color: rgba(255, 40, 0, 0.8);
+            backdrop-filter: blur(5px);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(255, 40, 0, 0.6);
+        }
+
+        .nav-button:hover {
+            background-color: #FF6A5E;
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 40, 0, 0.8);
+        }
+
+        .nav-button:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        #prevBtn { left: 10px; }
+        #nextBtn { right: 10px; }
+
+        /* Indicadores de diapositiva */
+        #dots-container {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .dot {
+            height: 10px;
+            width: 10px;
+            margin: 0 5px;
+            background-color: #555;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s, transform 0.3s;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background-color: #FF2800;
+            transform: scale(1.2);
+            box-shadow: 0 0 8px #FF2800;
+        }
+
+        /* Estilos específicos para contenido de diapositivas */
+        .slide-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 40, 0, 0.3);
+        }
+
+        .slide-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Media queries para adaptar a móvil */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 1rem;
+            }
+            .slide-title {
+                font-size: 1.75rem;
+                margin-bottom: 1rem;
+            }
+            .slide-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor Principal del Slideshow -->
+    <div class="slide-container" id="slideContainer">
+
+        <!-- Diapositiva 1: Portada e Introducción -->
+        <section class="slide bg-black/90">
+            <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://placehold.co/1920x1080/1a1a1a/cccccc?text=F+E+R+R+A+R+I');" aria-hidden="true"></div>
+            <div class="relative z-10 p-8 rounded-xl bg-black/50 backdrop-blur-sm shadow-ferrari-dark border-t-4 border-ferrari-red">
+                <div class="text-ferrari-red text-6xl mb-4" role="img" aria-label="Caballino Rampante">
+                    &#9888;
+                </div>
+                <h1 class="text-5xl font-extrabold mb-3 uppercase tracking-widest text-ferrari-red">FERRARI</h1>
+                <h2 class="text-3xl font-light text-white/90">Pasión, Velocidad y Lujo en el Mundo</h2>
+                <p class="mt-8 text-xl text-white/70">Análisis de la Marca: Productos, Presencia Global y Psicología del Color</p>
+            </div>
+        </section>
+
+        <!-- Diapositiva 2: Productos -->
+        <section class="slide bg-ferrari-red/90">
+            <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('https://placehold.co/1920x1080/ff2800/ffffff?text=Coche+Deportivo');" aria-hidden="true"></div>
+            <div class="relative z-10 p-6 bg-black/70 rounded-xl shadow-ferrari">
+                <h2 class="slide-title text-ferrari-red bg-white/10 p-2 rounded-lg mb-4">1. ¿Qué productos vende Ferrari?</h2>
+                <div class="slide-content text-left">
+                    <p class="mb-4 font-semibold text-lg text-ferrari-yellow">Si bien Ferrari es mundialmente famosa por sus vehículos, su portafolio de productos se extiende al mundo del lujo y el estilo de vida:</p>
+                    <ul class="list-disc list-inside space-y-2 ml-4">
+                        <li class="flex items-start">
+                            <span class="text-ferrari-yellow mr-2 text-xl">•</span>
+                            <span class="flex-1">**Automóviles Deportivos y Superdeportivos:** Su producto principal, abarcando modelos de serie (como el 296 GTB, Roma, Purosangue) y ediciones limitadas (Daytona SP3).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-ferrari-yellow mr-2 text-xl">•</span>
+                            <span class="flex-1">**Artículos de Moda y Estilo de Vida:** Ropa, calzado, accesorios de piel, perfumes y gafas. Tienen colecciones de moda de lujo y colaboraciones (como Montblanc) que extienden el prestigio de la marca.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-ferrari-yellow mr-2 text-xl">•</span>
+                            <span class="flex-1">**Mercancía y Réplicas de F1 (Scuderia Ferrari):** Gorras, camisetas, chaquetas y artículos de réplica relacionados con su equipo de Fórmula 1 (en colaboración con Puma).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-ferrari-yellow mr-2 text-xl">•</span>
+                            <span class="flex-1">**Servicios Exclusivos:** Incluyen el programa Corse Clienti (coches de pista), la gestión de vehículos clásicos y los museos Ferrari.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 3: Color Beige Clásico -->
+        <section class="slide bg-white text-black">
+            <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('https://placehold.co/1920x1080/f0f0f0/333333?text=Interior+Clásico');" aria-hidden="true"></div>
+            <div class="relative z-10 p-6 bg-black/80 text-white rounded-xl shadow-ferrari-dark border-b-4 border-ferrari-gold">
+                <h2 class="slide-title text-ferrari-gold">2. ¿Cuál es su color beige clásico?</h2>
+                <div class="slide-content">
+                    <p class="mb-4 text-lg">Aunque el *Rosso Corsa* (Rojo de Carrera) es el color icónico de Ferrari para la carrocería, en los interiores, especialmente en los modelos clásicos y de lujo, se utilizan tonos cremas y *beige*.</p>
+                    <div class="bg-gray-900 p-4 rounded-lg border-l-4 border-ferrari-gold">
+                        <p class="text-2xl font-bold mb-2 text-ferrari-gold">Avorió (Marfil)</p>
+                        <p class="mb-2">Uno de los colores claros más reconocidos para el cuero interior es **Avorió** (Marfil) o **Bianco Panna** (Blanco Crema).</p>
+                        <p class="text-sm text-gray-400">Estos tonos se perciben como un beige muy claro o marfil, y se utilizan para contrastar con el exterior o para dar una sensación de lujo y amplitud en la cabina.</p>
+                    </div>
+                    <div class="flex justify-center mt-6 space-x-4">
+                        <div class="p-4 rounded-lg shadow-xl" style="background-color: #F8F4E3; color: #333; border: 1px solid #AA845E;">
+                            <p class="font-bold">Avorió (Marfil)</p>
+                        </div>
+                        <div class="p-4 rounded-lg shadow-xl" style="background-color: #F6EBE2; color: #333; border: 1px solid #AA845E;">
+                            <p class="font-bold">Bianco Panna</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 4: Presencia Internacional -->
+        <section class="slide bg-gray-900">
+            <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://placehold.co/1920x1080/0d0d0d/ffffff?text=Mapa+Mundial');" aria-hidden="true"></div>
+            <div class="relative z-10 p-6 bg-ferrari-red/70 backdrop-blur-sm rounded-xl shadow-ferrari">
+                <h2 class="slide-title text-white">3. ¿En qué países está la marca?</h2>
+                <div class="slide-content text-left">
+                    <p class="mb-4 text-white font-semibold text-lg">Ferrari, con sede en Maranello, Italia, es una marca global con una vasta presencia internacional.</p>
+                    <ul class="list-disc list-inside space-y-2 ml-4 text-white/90">
+                        <li class="flex items-start">
+                            <span class="text-ferrari-yellow mr-2 text-xl">»</span>
+                            <span class="flex-1">**Red de Concesionarios y Talleres Oficiales:** Posee una red mundial de concesionarios y talleres de servicio que cubren los principales mercados de lujo.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-ferrari-yellow mr-2 text-xl">»</span>
+                            <span class="flex-1">**Presencia Geográfica:** Se extiende a través de **América del Norte** (EE. UU., Canadá), **Europa** (Italia, Alemania, Reino Unido, etc.), **Oriente Medio/África** (EAU, Sudáfrica), y **Asia** (China, Japón, Corea del Sur, etc.).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-ferrari-yellow mr-2 text-xl">»</span>
+                            <span class="flex-1">**Mercado de F1:** La popularidad de la Scuderia Ferrari y sus productos de réplica le da una fuerte presencia de marca en **todos los países con interés en la Fórmula 1.**</span>
+                        </li>
+                    </ul>
+                    <p class="mt-4 text-sm text-white/70 italic">La marca está presente a través de tiendas, museos, eventos de carreras y una sólida red de ventas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 5: Psicología del Color -->
+        <section class="slide bg-ferrari-yellow/90 text-black">
+            <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('https://placehold.co/1920x1080/fede00/000000?text=Psicología+Del+Color');" aria-hidden="true"></div>
+            <div class="relative z-10 p-6 bg-white/95 rounded-xl shadow-ferrari-dark border-t-4 border-ferrari-red">
+                <h2 class="slide-title text-ferrari-red">4. Psicología del Color en sus Ventas</h2>
+                <div class="slide-content text-left">
+                    <p class="mb-4 font-semibold text-lg">El uso del color es fundamental en la identidad y el éxito de ventas de Ferrari, especialmente con el **Rosso Corsa (Rojo)** y el **Giallo Modena (Amarillo)**.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-3 rounded-lg border-l-4 border-ferrari-red bg-red-100/70">
+                            <h3 class="font-bold text-lg text-ferrari-red">Rojo (Rosso Corsa)</h3>
+                            <p class="text-sm">
+                                Simboliza **Pasión, Energía, Velocidad, Peligro y Poder**. En competición, el rojo fue el color asignado a los coches de carrera italianos. Este color genera una fuerte emoción y un sentido de exclusividad y audacia, traduciéndose en mayores ventas a clientes que buscan esa sensación de *máxima performance*.
+                            </p>
+                        </div>
+                        <div class="p-3 rounded-lg border-l-4 border-ferrari-yellow bg-yellow-100/70">
+                            <h3 class="font-bold text-lg text-ferrari-yellow">Amarillo (Giallo Modena)</h3>
+                            <p class="text-sm">
+                                Es el color de la ciudad de Módena y aparece en el escudo del Cavallino Rampante. Simboliza **Felicidad, Optimismo, Innovación y Exclusividad**. Actúa como un color secundario de prestigio y se utiliza para acentos (como el fondo del escudo o los calipers de freno), reforzando la herencia y la identidad de la marca.
+                            </p>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-sm italic text-gray-700">La elección de estos colores vivos ayuda a posicionar a Ferrari no solo como un automóvil, sino como un objeto de deseo emocional y un símbolo de estatus.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 6: Conclusión -->
+        <section class="slide bg-black/90">
+            <div class="relative z-10 p-8 rounded-xl bg-ferrari-red/50 backdrop-blur-sm shadow-ferrari border-l-4 border-ferrari-yellow">
+                <h2 class="slide-title text-white">Conclusión: La Leyenda Continúa</h2>
+                <p class="text-white/80 text-xl slide-content">
+                    Ferrari es mucho más que un fabricante de coches; es un imperio de lujo que capitaliza la **emoción, la exclusividad y la herencia**. Desde sus superdeportivos hasta su moda y merchandising, la marca explota la **psicología del color** (rojo = pasión) para mantener su posición como líder indiscutible en el segmento de ultralujo global.
+                </p>
+                <div class="mt-8 text-ferrari-yellow text-4xl">
+                    Forza Ferrari!
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Controles de Navegación -->
+    <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)" disabled>&#10094;</button>
+    <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">&#10095;</button>
+
+    <!-- Indicadores de Diapositiva -->
+    <div id="dots-container"></div>
+
+    <script>
+        // Variables de estado
+        let currentSlide = 0;
+        const totalSlides = 5;
+        const slideContainer = document.getElementById('slideContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('dots-container');
+
+        // Función para cambiar la diapositiva
+        function changeSlide(n) {
+            let newSlide = currentSlide + n;
+            if (newSlide >= totalSlides) {
+                newSlide = 0; // Vuelve al inicio
+            } else if (newSlide < 0) {
+                newSlide = totalSlides - 1; // Vuelve al final
+            }
+            goToSlide(newSlide);
+        }
+
+        // Función para ir a una diapositiva específica
+        function goToSlide(n) {
+            currentSlide = n;
+            const offset = -currentSlide * (100 / totalSlides);
+            slideContainer.style.transform = `translateX(${offset}%)`;
+
+            updateControls();
+        }
+
+        // Función para actualizar los botones y los puntos indicadores
+        function updateControls() {
+            // Desactiva la navegación en los extremos si no se usa bucle
+            // prevBtn.disabled = currentSlide === 0;
+            // nextBtn.disabled = currentSlide === totalSlides - 1;
+
+            // Actualiza el estado activo de los puntos
+            const dots = dotsContainer.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        // Función para crear los puntos indicadores
+        function createDots() {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+            updateControls();
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            createDots();
+
+            // Configuración de eventos táctiles para móvil
+            let startX = 0;
+            let endX = 0;
+            const threshold = 50; // Distancia mínima para considerar un swipe
+
+            slideContainer.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            });
+
+            slideContainer.addEventListener('touchend', (e) => {
+                endX = e.changedTouches[0].clientX;
+                const deltaX = startX - endX;
+
+                if (deltaX > threshold) {
+                    // Swipe a la izquierda (siguiente)
+                    changeSlide(1);
+                } else if (deltaX < -threshold) {
+                    // Swipe a la derecha (anterior)
+                    changeSlide(-1);
+                }
+                // Si es un toque corto, no hacemos nada
+            });
+        });
+    </script>
+
+</body>
+</html>
+
